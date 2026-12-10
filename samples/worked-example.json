@@ -1,0 +1,25 @@
+{
+  "id": "worked-example",
+  "name": "题目样例：0→1(3,2) 0→2(1,2) 1→2(1,3)，容量(6,4,3)",
+  "description": "题面给定的标准样例。最小正周期计数为 (2,3,1)，总步 6；演示序列 0,1,0,1,0 后在途 (5,3,2)；容量改 (4,2,3) 经最少排空 [1,2] 停 (3,1,0)；再改 (3,2,3) 因空态跑不完一轮被退回。",
+  "config": {
+    "nodes": 3,
+    "edges": [
+      { "from": 0, "to": 1, "w": 3, "r": 2, "c": 6 },
+      { "from": 0, "to": 2, "w": 1, "r": 2, "c": 4 },
+      { "from": 1, "to": 2, "w": 1, "r": 3, "c": 3 }
+    ]
+  },
+  "expect": {
+    "periodCounts": [2, 3, 1],
+    "periodTotal": 6,
+    "roundSequence": [0, 1, 0, 1, 1, 2],
+    "demoPrefix": [0, 1, 0, 1, 0],
+    "demoLevels": [5, 3, 2],
+    "switchToCaps": [4, 2, 3],
+    "drainSequence": [1, 2],
+    "afterDrainLevels": [3, 1, 0],
+    "rejectCaps": [3, 2, 3],
+    "rejectCode": "round-infeasible"
+  }
+}

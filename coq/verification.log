@@ -1,0 +1,21 @@
+==== solo-fifo-console Coq 验证 ====
+time: 2026-12-10T22:13:05Z
+
+---- coqc --version ----
+The Coq Proof Assistant, version 8.16.1
+compiled with OCaml 4.13.1
+
+---- coqc FifoProof.v（含 Print Assumptions 核查）----
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+Closed under the global context
+
+所有 Print Assumptions 均输出 'Closed under the global context'：
+  无 Axiom / 无 Parameter / 无 admit / 无占位。
+COQ_VERIFY_OK

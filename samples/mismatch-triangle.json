@@ -1,0 +1,14 @@
+{
+  "id": "mismatch-triangle",
+  "name": "速率失配三角形（不存在相抵周期）",
+  "description": "链 0→1→2 上写读比均为 1:1，要求 n0=n1=n2；直连边 0→2 为 w=2,r=1 又要求 2*n0=n2。环上比率矛盾，核心返回 balance-mismatch，不能上线。",
+  "config": {
+    "nodes": 3,
+    "edges": [
+      { "from": 0, "to": 1, "w": 1, "r": 1, "c": 8 },
+      { "from": 1, "to": 2, "w": 1, "r": 1, "c": 8 },
+      { "from": 0, "to": 2, "w": 2, "r": 1, "c": 8 }
+    ]
+  },
+  "expect": { "deployCode": "balance-mismatch" }
+}

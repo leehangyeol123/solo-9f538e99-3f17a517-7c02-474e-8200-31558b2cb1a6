@@ -1,0 +1,85 @@
+PASS  example-period-(2,3,1) (1ms)
+PASS  example-total-6
+PASS  example-sequence-certified
+PASS  example-round-returns-zero
+PASS  demo-prefix-(5,3,2)
+PASS  drain-sequence-[1,2] (1ms)
+PASS  drain-final-(3,1,0)
+PASS  drain-minimum-crosscheck-BFS
+PASS  no-one-step-drain
+PASS  bad-caps-search-none
+PASS  bad-caps-analyze-no-round
+PASS  sample:diamond-4:counts
+PASS  sample:example-tight-caps:counts
+PASS  sample:example-tight-caps:deploy-code
+PASS  sample:mismatch-triangle:deploy-code
+PASS  sample:pipeline-4:counts
+PASS  sample:pipeline-4:seq
+PASS  sample:worked-example:counts
+PASS  sample:worked-example:seq
+PASS  invalid:self-loop
+PASS  invalid:disconnected
+PASS  invalid:nodes-too-few
+PASS  invalid:nodes-too-many
+PASS  invalid:no-edges
+PASS  invalid:too-many-edges
+PASS  invalid:rate-zero
+PASS  invalid:rate-17
+PASS  invalid:cap-zero
+PASS  invalid:cap-257
+PASS  invalid:bad-endpoint
+PASS  valid:boundary-values
+PASS  random-property-suite
+PASS  server-health
+PASS  health-memory-under-384MiB
+PASS  seed-online-example
+PASS  seed-period
+PASS  seed-caps-(6,4,3)
+PASS  seed-empty
+PASS  proof-log-recognized
+PASS  http-demo-(5,3,2) (7ms)
+PASS  switch-http-200 (10ms)
+PASS  switch-drain-[1,2]
+PASS  switch-final-(3,1,0)
+PASS  switch-new-sequence
+PASS  switch-under-3s
+PASS  switch-state-committed
+PASS  bad-switch-422-round-infeasible (4ms)
+PASS  bad-switch-under-3s
+PASS  bad-switch-state-unchanged
+PASS  increase-rejected-1~current
+PASS  length-mismatch-400
+PASS  cap-zero-rejected
+PASS  illegal-caps-no-mutation
+PASS  step-disabled-read
+PASS  step-disabled-capacity
+PASS  rejected-steps-no-mutation
+PASS  reset-ok
+PASS  step0-from-empty-(3,1,0)
+PASS  restart-retains-caps
+PASS  restart-retains-live
+PASS  restart-retains-switch-record
+PASS  restart-retains-audit
+PASS  deploy-tight-rejected-no-round (7ms)
+PASS  deploy-deadlock-detection-under-3s
+PASS  analyze-mismatch-422
+PASS  deploy-pipeline-ok
+PASS  deploy-resets-live
+PASS  redeploy-worked-example
+PASS  static-index
+PASS  static-app-js
+PASS  static-css
+PASS  proof-api-verified-flag
+PASS  proof-source-served
+PASS  proof-log-served-with-marker
+PASS  coq-log-marker
+PASS  coq-log-9-closed
+PASS  coq-log-version-8.16
+PASS  coq-source-no-admit-axiom
+PASS  coq-live-recompile (3844ms)
+
+================ SELFTEST SUMMARY ================
+输出目录: /tmp/solo-check.2U02wOJu（默认私有临时目录，结束后清理）
+用例: 79/79 通过
+明细: /tmp/solo-check.2U02wOJu/summary.json 与 cases/
+已清理临时目录 /tmp/solo-check.2U02wOJu

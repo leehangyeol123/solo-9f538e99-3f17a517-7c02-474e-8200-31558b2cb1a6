@@ -1,0 +1,31 @@
+services:
+  fifo-console:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: solo-fifo-console:1.0.0
+    container_name: solo-fifo-console
+    ports:
+      - "8080:8080"
+    environment:
+      HOST: "0.0.0.0"
+      PORT: "8080"
+      DATA_DIR: "/app/data"
+    volumes:
+      # 上线配置与在途态原子持久化到宿主机 ./data，容器重启/重建后保留
+      - ./data:/app/data
+    restart: unless-stopped
+    # 题目约束：内存 <= 384 MiB（Node 实际 RSS 约 55～70 MiB）
+    mem_limit: 384m
+    mem_reservation: 64m
+
+  # 可选：用官方 Coq 镜像复现形式化证明验证：
+  #   docker compose --profile coq run --rm coq-verify
+  coq-verify:
+    image: coqorg/coq:8.16.1
+    container_name: solo-fifo-coq-verify
+    profiles: ["coq"]
+    working_dir: /coq
+    volumes:
+      - ./coq:/coq
+    command: ["bash", "verify.sh"]

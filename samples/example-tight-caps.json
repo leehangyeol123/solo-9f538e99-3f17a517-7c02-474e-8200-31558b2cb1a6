@@ -1,0 +1,14 @@
+{
+  "id": "example-tight-caps",
+  "name": "题样例速率 + 极限容量 (3,2,3)：空态必卡死",
+  "description": "与题目样例相同的速率，但容量压到 (3,2,3)。周期计数仍是 (2,3,1)，然而枚举全部 60 个计数词均无法从空态跑通一轮：首次只能触发 0，第二次触发 0 会使边0超容，触发 1 后即死锁。对应 Coq 证书 ex_bad_no_round。",
+  "config": {
+    "nodes": 3,
+    "edges": [
+      { "from": 0, "to": 1, "w": 3, "r": 2, "c": 3 },
+      { "from": 0, "to": 2, "w": 1, "r": 2, "c": 2 },
+      { "from": 1, "to": 2, "w": 1, "r": 3, "c": 3 }
+    ]
+  },
+  "expect": { "periodCounts": [2, 3, 1], "deployCode": "no-round" }
+}

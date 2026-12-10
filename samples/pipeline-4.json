@@ -1,0 +1,14 @@
+{
+  "id": "pipeline-4",
+  "name": "四级等速率流水线（容量均 4）",
+  "description": "0→1→2→3，每条 FIFO 写读均为 1。最小周期计数 (1,1,1,1)，单轮序列 [0,1,2,3] 空态即可跑通。",
+  "config": {
+    "nodes": 4,
+    "edges": [
+      { "from": 0, "to": 1, "w": 1, "r": 1, "c": 4 },
+      { "from": 1, "to": 2, "w": 1, "r": 1, "c": 4 },
+      { "from": 2, "to": 3, "w": 1, "r": 1, "c": 4 }
+    ]
+  },
+  "expect": { "periodCounts": [1, 1, 1, 1], "periodTotal": 4, "roundSequence": [0, 1, 2, 3] }
+}

@@ -1,0 +1,2 @@
+# 运行期状态目录：state.json 由服务首次启动时自动播种题目样例并原子写入。
+# Docker Compose 会把宿主机 ./data 挂载到容器 /app/data，实现重启保留。

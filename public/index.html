@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>多速率算子 FIFO 调配台 · Solo FIFO Console</title>
+  <link rel="stylesheet" href="/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230f172a'/%3E%3Cpath d='M6 11h14v10H6z' fill='none' stroke='%2338bdf8' stroke-width='2'/%3E%3Cpath d='M20 16h6m-3-3 3 3-3 3' fill='none' stroke='%2334d399' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-mark">FIFO</div>
+      <div>
+        <h1>多速率算子 · 片上 FIFO 调配台</h1>
+        <p class="subtitle">弱连通 2～8 算子 · 1～16 跨算子空 FIFO · 读写相抵最小正周期（总步 ≤ 256）· 空态跑通一轮即上线（重启保留）</p>
+      </div>
+    </div>
+    <div class="badges" id="header-badges">
+      <span class="badge badge-muted" id="badge-online">状态加载中…</span>
+      <span class="badge badge-muted" id="badge-coq">Coq 证明检测中…</span>
+      <span class="badge badge-muted" id="badge-mem">内存 –</span>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 左：配置 -->
+    <section class="card card-config" id="config-card">
+      <div class="card-head">
+        <h2><span class="step-no">①</span> 图配置与上线</h2>
+        <div class="sample-row">
+          <select id="sample-select" title="载入内置样本到表单（不会自动上线）"></select>
+          <button class="btn btn-ghost" id="btn-load-sample" type="button">载入样本</button>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <label>算子数（编号 0 起）
+          <input type="number" id="nodes-input" min="2" max="8" step="1" value="3" />
+        </label>
+        <label class="grow">FIFO 条数 <span id="edge-count-hint" class="hint">0 / 16</span></label>
+      </div>
+
+      <div class="edge-table-wrap">
+        <table class="edge-table">
+          <thead>
+            <tr>
+              <th>#</th><th>源 from</th><th>目的 to</th>
+              <th title="源算子每触发一次写入的字数">写 w</th>
+              <th title="目的算子每触发一次读出的字数">读 r</th>
+              <th title="FIFO 容量 1～256">容量 c</th><th></th>
+            </tr>
+          </thead>
+          <tbody id="edge-rows"></tbody>
+        </table>
+      </div>
+      <div class="button-row">
+        <button class="btn btn-ghost" id="btn-add-edge" type="button">＋ 添加 FIFO</button>
+        <button class="btn btn-secondary" id="btn-analyze" type="button">校验 / 求周期</button>
+        <button class="btn btn-primary" id="btn-deploy" type="button">校验并上线</button>
+      </div>
+      <div id="config-message" class="message" hidden></div>
+      <p class="foot-hint">触发条件：算子 i 触发时，其全部入边在途 ≥ 各自读批量，且全部出边写入后 ≤ 各自容量；任一不满足则该步不可触发。</p>
+    </section>
+
+    <!-- 中：拓扑 -->
+    <section class="card card-graph">
+      <div class="card-head">
+        <h2><span class="step-no">②</span> 拓扑与在途水位</h2>
+        <div class="legend">
+          <span><i class="dot dot-green"></i>可触发</span>
+          <span><i class="dot dot-gray"></i>暂不可触发</span>
+          <span><i class="bar-legend"></i>水位 = 在途 / 容量</span>
+        </div>
+      </div>
+      <div class="graph-wrap">
+        <svg id="graph-svg" viewBox="0 0 640 560" role="img" aria-label="算子与 FIFO 拓扑图"></svg>
+      </div>
+      <div class="levels-strip" id="levels-strip"></div>
+    </section>
+
+    <!-- 右：周期 / 仿真 / 切换 -->
+    <div class="right-col">
+      <section class="card card-period">
+        <div class="card-head"><h2><span class="step-no">③</span> 最小正周期与单轮序列</h2></div>
+        <div id="period-body" class="period-body"><div class="muted">尚未上线配置。</div></div>
+      </section>
+
+      <section class="card card-sim">
+        <div class="card-head"><h2><span class="step-no">④</span> 在途推进 / 清零</h2></div>
+        <div class="live-state-line">
+          <span class="muted">当前在途向量</span>
+          <code id="live-levels" class="levels-code">(–)</code>
+          <span class="muted" id="live-steps">已推进 0 步</span>
+        </div>
+        <div class="op-buttons" id="op-buttons"></div>
+        <div class="sequence-row">
+          <input type="text" id="sequence-input" placeholder="自定义序列，如 0,1,0,1,0" spellcheck="false" />
+          <button class="btn btn-secondary" id="btn-run-sequence" type="button">执行序列</button>
+        </div>
+        <div class="button-row">
+          <button class="btn btn-ghost" id="btn-demo" type="button" title="题面演示：从当前态执行 0,1,0,1,0">复现题面演示 0,1,0,1,0</button>
+          <button class="btn btn-primary" id="btn-run-round" type="button">运行单轮序列</button>
+          <button class="btn btn-danger-ghost" id="btn-reset" type="button">清零（回空态）</button>
+        </div>
+        <div id="sim-message" class="message" hidden></div>
+      </section>
+
+      <section class="card card-capacity">
+        <div class="card-head"><h2><span class="step-no">⑤</span> 容量收缩切换（带在途保护）</h2></div>
+        <p class="foot-hint">新容量仅限 1～现值；先验证新容量空态可跑通一轮，再按<b>旧容量</b>跑<b>最少步</b>排空至在途 ≤ 新值，然后切换并出新单轮序列。非法 / 失配 / 卡死一律退回，原态不变。</p>
+        <div class="cap-rows" id="cap-rows"></div>
+        <div class="button-row">
+          <button class="btn btn-ghost" id="btn-cap-preset-ok" type="button">题面改 (4,2,3)</button>
+          <button class="btn btn-ghost btn-warn" id="btn-cap-preset-bad" type="button">尝试 (3,2,3) 应退回</button>
+          <button class="btn btn-primary" id="btn-cap-apply" type="button">排空并切换容量</button>
+        </div>
+        <div id="cap-message" class="message" hidden></div>
+        <div id="switch-result" class="switch-result" hidden></div>
+      </section>
+    </div>
+  </main>
+
+  <section class="card card-audit">
+    <div class="card-head">
+      <h2>⑥ 操作审计与重启保留</h2>
+      <span class="muted" id="persist-hint">状态原子写入 data/state.json，容器/进程重启后自动恢复上线配置与在途态。</span>
+    </div>
+    <div class="audit-list" id="audit-list"></div>
+  </section>
+
+  <section class="card card-proof">
+    <div class="card-head">
+      <h2>⑦ Coq 形式化证明（无自设公理 / 无占位）</h2>
+      <div class="button-row">
+        <button class="btn btn-ghost" id="btn-proof-source" type="button">查看 FifoProof.v</button>
+        <button class="btn btn-ghost" id="btn-proof-log" type="button">查看 coqc 验证日志</button>
+        <a class="btn btn-ghost" href="/api/proof/file/FifoProof.v" target="_blank" rel="noopener">原始 .v</a>
+      </div>
+    </div>
+    <div id="proof-status" class="proof-status">正在读取证明状态…</div>
+    <pre id="proof-view" class="proof-view" hidden></pre>
+  </section>
+
+  <footer class="footer">
+    <span>solo-fifo-console · 纯 Node 零依赖后端 + 原生前端 · Docker Compose 一键启动 · 证明见 <code>coq/FifoProof.v</code></span>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

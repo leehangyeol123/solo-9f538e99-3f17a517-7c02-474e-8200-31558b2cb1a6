@@ -1,0 +1,23 @@
+PASS  UI: period count chip = 2
+PASS  UI: svg operator nodes = 3
+PASS  UI: svg edge labels = 3
+PASS  UI: op buttons = 3
+PASS  UI: cap inputs = 3 (default 6,4,3)
+PASS  UI: levels code (0,0,0)
+PASS  UI: audit rendered
+PASS  UI: coq badge ok
+PASS  UI: after demo levels (5,3,2)
+PASS  UI: demo message ok
+PASS  UI: svg level text shows 5
+PASS  UI: preset fills 4,2,3
+PASS  UI: switch result visible
+PASS  UI: switch result says min 2
+PASS  UI: switch cap inputs now 4,2,3
+PASS  UI: levels after drain (3,1,0)
+PASS  UI: reject message err
+PASS  UI: caps remain 4,2,3 after reject
+PASS  UI: levels remain (3,1,0)
+PASS  UI: reset levels (0,0,0)
+
+JS errors: none
+UI SMOKE OK (20/20 assertions, 0 js errors)

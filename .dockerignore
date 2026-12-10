@@ -1,0 +1,8 @@
+.git
+.gitignore
+node_modules
+data/state.json
+data/state.json.tmp
+.selftest-out
+*.tar
+*.tar.gz
